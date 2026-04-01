@@ -30,8 +30,18 @@ public class Main {
                 scanner.nextLine();
 
                 if (choice == 1) {
-                    System.out.println("Feature not implemented yet");
-                    // later: system.submitBug(scanner);
+                    System.out.println("Enter Title: ");
+                    String title = scanner.nextLine();
+                    System.out.println("Enter Description: ");
+                    String description = scanner.nextLine();
+                    System.out.println("Enter Steps to Reproduce: ");
+                    String steps = scanner.nextLine();
+                    System.out.println("Enter Severity (low/medium/high): ");
+                    String severity = scanner.nextLine();
+                    System.out.println("Enter Priority (low/medium/high): ");
+                    String priority = scanner.nextLine();
+                    
+                    system.SubmitBug(title, description, steps, severity, priority, user.getUsername());
                 }
             }
 
@@ -44,8 +54,13 @@ public class Main {
                 scanner.nextLine();
 
                 if (choice == 1) {
-                    System.out.println("Feature not implemented yet");
-                    // later: system.assignBug(scanner);
+                    System.out.println("Enter Bug ID: ");
+                    int bugId = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.println("Enter Developer Username: ");
+                    String developer = scanner.nextLine();
+                    
+                    system.AssignBug(bugId, developer);
                 }
             }
 
