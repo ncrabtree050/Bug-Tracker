@@ -40,4 +40,33 @@ public class BugSystem {
         }
         System.out.println("Bug with ID " + bugId + " not found.");
     }
+
+    public void viewDeveloperBugs(String developer) {
+        boolean found = false;
+
+        for (Bug b : bugs) {
+            if (b.getAssignedDeveloper().equalsIgnoreCase(developer)) {
+                System.out.println("Bug ID: " + b.getId());
+                System.out.println("Title: " + b.getTitle());
+                System.out.println("Status: " + b.getStatus());
+                System.out.println("Priority: " + b.getPriority());
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No bugs assigned to " + developer);
+        }
+    }
+
+    public void updateStatus(int bugId, String newStatus) {
+        for (Bug b : bugs) {
+            if (b.getId() == bugId) {
+                b.setStatus(newStatus);
+                System.out.println("Bug " + bugId + " status updated to " + newStatus);
+                return;
+            }
+        }
+        System.out.println("Bug with ID " + bugId + " not found.");
+    }
 }
