@@ -31,5 +31,9 @@ public class Bug {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public String getAssignedDeveloper() {
+        return assignedDeveloper;
+    }
 }
 
