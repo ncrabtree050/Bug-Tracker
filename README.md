@@ -4,7 +4,7 @@
 
 A role-based bug tracking application built with Java Swing. Reporters submit issues, administrators assign them, and developers update their progress. The project demonstrates object-oriented programming, layered architecture, user-facing desktop UI development, and a complete bug-management workflow.
 
-> **Source availability:** The complete final project is currently provided as [`BugTracker_Final.zip`](BugTracker_Final.zip). The four Java files at the repository root are an **earlier console prototype**, not the final Swing application. The final source has not yet been extracted into this repository for direct code browsing.
+> **Browse the final application:** [`src/`](src/) contains the original Swing source. The original build, run, and manual-test scripts are at the repository root. The earlier console version is preserved in [`archive/console-prototype/`](archive/console-prototype/).
 
 ## Features
 
@@ -31,23 +31,22 @@ A role-based bug tracking application built with Java Swing. Reporters submit is
 
 1. Install a Java Development Kit (JDK) and confirm both `java -version` and `javac -version` work in a terminal.
 2. Download or clone this repository.
-3. Extract `BugTracker_Final.zip`.
-4. In a terminal, change to the extracted project folder containing `src` and the batch scripts.
-5. Build and launch:
+3. Open a terminal in the repository root, which contains `src` and the batch scripts.
+4. Build and launch (tested with JDK 17.0.19):
 
 ```bat
 build.bat
 run.bat
 ```
 
-Or compile directly from the extracted project folder:
+Or compile directly from the repository root:
 
 ```bat
 javac -d out src\Main.java src\app\*.java src\model\*.java src\repository\*.java src\service\*.java src\ui\*.java
 java -cp out Main
 ```
 
-**Note:** Do not compile the older Java files in this repository's root when trying to run the final Swing project. Build from the extracted final-project folder.
+In PowerShell, use `.\build.bat` and `.\run.bat`. Resize or maximize the app if the reporter form is clipped at the default window size.
 
 ## Demo accounts
 
@@ -99,19 +98,41 @@ The UI collects and displays data. Services coordinate application behavior. Rep
 
 ## Testing and project scope
 
-The school project used manual role-by-role GUI walkthroughs, invalid-input checks, and table refresh checks. This repository does **not** currently expose an automated test suite or CI results for the final ZIP. Data is held in memory and is not retained after the app exits.
+The original `test.bat` builds and launches the GUI for manual testing. It is not an automated test suite.
+
+The added `tests/WorkflowTest.java` checks login, required fields, assignment, report filtering, and status updates. A clean build and **29 automated checks passed** on Windows with JDK 17.0.19. See [test results and limitations](docs/TEST_RESULTS.md).
+
+```bat
+build.bat
+javac -cp out -d out tests\WorkflowTest.java
+java -cp out WorkflowTest
+```
+
+Data is held in memory and is not retained after the app exits. Demo passwords are stored in plaintext. Service methods are not a hardened authorization boundary. This remains an academic desktop demonstration.
 
 ## Screenshots
 
-Screenshots of the login screen, reporter dashboard, admin assignment view, and developer status view are planned for this section once images are available.
+Actual captures of the running Swing application, using synthetic demo reports. The source UI is unchanged. Capture details and reproduction steps are in [docs/screenshots/README.md](docs/screenshots/README.md).
 
-## Next repository improvements
+### Login
 
-- [ ] Extract the final Swing `src/` tree from `BugTracker_Final.zip` into version-controlled files.
-- [ ] Add the original `build.bat`, `run.bat`, and `test.bat` beside the extracted source.
-- [ ] Verify a clean build and document test results.
-- [ ] Add actual application screenshots to `docs/screenshots/`.
-- [ ] Remove or archive the earlier console prototype only after confirming the final source is preserved.
+![Login screen](docs/screenshots/login.png)
+
+### Reporter
+
+![Reporter dashboard with submitted reports](docs/screenshots/reporter.png)
+
+### Admin
+
+![Admin assignment dashboard](docs/screenshots/admin.png)
+
+### Developer
+
+![Developer dashboard with an in-progress report](docs/screenshots/developer.png)
+
+## Source preservation
+
+All 15 Java files and three original batch scripts match the supplied local `BugTracker_Final.zip` byte for byte. See the [preservation record](docs/SOURCE_PRESERVATION.md). The existing repository ZIP is retained. Compiled classes and the bundled JDK are excluded from the source tree.
 
 ---
 
