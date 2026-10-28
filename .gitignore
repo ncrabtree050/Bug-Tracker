@@ -1,0 +1,12 @@
+# Java compiled artifacts
+*.class
+out/
+build/
+target/
+
+# IDE and operating system files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
