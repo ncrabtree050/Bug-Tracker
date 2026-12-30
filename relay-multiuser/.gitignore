@@ -1,0 +1,12 @@
+out/
+*.class
+data/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+local.properties
+*.log
+.DS_Store
+Thumbs.db
