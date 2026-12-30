@@ -1,5 +1,7 @@
 # Bug Tracker
 
+**Multi-user update:** [Relay Issue Desk](relay-multiuser/) is a browser-based Java/PostgreSQL version. See its README for setup and tests.
+
 **Java desktop application | Software Engineering Team Project**
 
 A role-based bug tracking application built with Java Swing. Reporters submit issues, administrators assign them, and developers update their progress. The project demonstrates object-oriented programming, layered architecture, user-facing desktop UI development, and a complete bug-management workflow.
